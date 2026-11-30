@@ -308,7 +308,7 @@ func TestEqualSliceMapStringInterface(t *testing.T) {
 					},
 				},
 			},
-			want:    true,
+			want:    false,
 			wantErr: false,
 		},
 		{

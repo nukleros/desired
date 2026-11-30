@@ -30,6 +30,55 @@ func TestEqualMap(t *testing.T) {
 			wantErr: false,
 		},
 		{
+			name: "ensure a missing desired key fails",
+			args: args{
+				desired: map[string]interface{}{
+					"name":  "value",
+					"added": "true",
+				},
+				actual: map[string]interface{}{
+					"name": "value",
+				},
+			},
+			want:    false,
+			wantErr: false,
+		},
+		{
+			name: "ensure a missing empty desired key passes",
+			args: args{
+				desired: map[string]interface{}{
+					"name":      "value",
+					"nil":       nil,
+					"empty":     "",
+					"emptyMap":  map[string]interface{}{},
+					"emptyList": []interface{}{},
+				},
+				actual: map[string]interface{}{
+					"name": "value",
+				},
+			},
+			want:    true,
+			wantErr: false,
+		},
+		{
+			name: "ensure a missing nested desired key fails",
+			args: args{
+				desired: map[string]interface{}{
+					"data": map[string]interface{}{
+						"existing": "one",
+						"added":    "two",
+					},
+				},
+				actual: map[string]interface{}{
+					"data": map[string]interface{}{
+						"existing": "one",
+					},
+				},
+			},
+			want:    false,
+			wantErr: false,
+		},
+		{
 			name: "ensure all similar keys passes",
 			args: args{
 				desired: map[string]interface{}{
